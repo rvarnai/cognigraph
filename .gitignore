@@ -1,0 +1,59 @@
+==========================================
+Operating System
+==========================================
+
+.DS_Store Thumbs.db Desktop.ini
+
+==========================================
+IDEs
+==========================================
+
+.idea/ .vscode/ *.iml *.suo *.user .project .classpath .settings/
+
+==========================================
+Java / Maven / Gradle
+==========================================
+
+target/ build/ .gradle/ out/ *.class *.jar *.war *.ear
+
+==========================================
+Node.js / React / TypeScript
+==========================================
+
+node_modules/ dist/ build/ .next/ .nuxt/ coverage/ .tsbuildinfo npm-debug.log yarn-debug.log* pnpm-debug.log*
+
+==========================================
+Environment / Secrets
+==========================================
+
+.env .env.* !.env.example *.pem *.key secrets/ credentials/
+
+==========================================
+Docker / Local Infrastructure
+==========================================
+
+docker-data/ volumes/ local-data/
+
+==========================================
+Logs
+==========================================
+
+*.log logs/
+
+==========================================
+Testing / Coverage
+==========================================
+
+.coverage htmlcov/ test-results/ playwright-report/
+
+==========================================
+Temporary files
+==========================================
+
+*.tmp *.swp *.bak *.orig
+
+==========================================
+Local AI / Tooling
+==========================================
+
+.DS_Store .codex-local/ .agent-local/
