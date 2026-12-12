@@ -1,7 +1,7 @@
 # Cognigraph — Problem Statement
 
-**Version:** 1.0  
-**Status:** Initial Draft  
+**Version:** 1.0
+**Status:** Approved
 **Project:** Cognigraph
 
 ## 1. Introduction

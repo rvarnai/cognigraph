@@ -22,7 +22,14 @@ Turn fragmented enterprise architecture information into connected, explainable 
 
 ## Technology Stack
 
-The technology stack is currently being evaluated and documented.
+The accepted initial technology stack is documented in
+[ADR-005: Technology Stack](docs/02-architecture/decisions/ADR-005-technology-stack.md):
+
+- Java 25 LTS and Spring Boot for the backend
+- React and TypeScript for the frontend
+- PostgreSQL for persistence
+- Docker and Docker Compose for containerized deployment
+- GitHub Actions for automated build and quality workflows
 
 ## Project Status
 

@@ -46,13 +46,11 @@ Prefer simple, well-structured solutions over premature complexity.
 
 ## 4. Technology Stack
 
-The technology stack is currently under evaluation.
-
-Proposed technologies include:
+ADR-005 defines the accepted initial technology stack:
 
 ### Backend
-- Java
-- Spring Boot
+- Java 25 LTS
+- Spring Boot, using the latest stable release that officially supports Java 25
 - Maven
 - REST APIs
 
@@ -61,18 +59,17 @@ Proposed technologies include:
 - TypeScript
 
 ### Data
-- PostgreSQL
-- Neo4j
+- PostgreSQL as the sole initial persistence technology
 
 ### Infrastructure
-- Docker
-- Kubernetes
-- GitHub Actions
+- Docker and Docker Compose
+- GitHub Actions for build and quality workflows
+- Kubernetes is not mandatory for the initial implementation
 
 ### AI
-- OpenAI-compatible LLM integration.
+- OpenAI-compatible API integration where appropriate.
 
-Treat proposed technologies as candidates until formally approved and documented.
+See [ADR-005: Technology Stack](docs/02-architecture/decisions/ADR-005-technology-stack.md).
 
 Do not introduce additional technologies without justification.
 
