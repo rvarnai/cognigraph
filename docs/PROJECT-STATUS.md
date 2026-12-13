@@ -69,9 +69,9 @@ and work in progress until its mappings are established.
 
 ### Architecture Documentation
 
-- [ ] Create C4 System Context Diagram
-- [ ] Create C4 Container Diagram
-- [ ] Produce Architecture Blueprint
+- [x] Create C4 System Context Diagram
+- [x] Create C4 Container Diagram
+- [x] Produce Architecture Blueprint
 - [ ] Review consistency of architecture decisions
 - [ ] Establish initial architecture baseline
 

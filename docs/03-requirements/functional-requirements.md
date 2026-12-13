@@ -75,8 +75,6 @@ The system shall support the following initial architecture component types:
 - Service
 - Database
 - Interface
-- Team
-- Business Capability
 - Infrastructure Resource
 
 The component model shall allow future extension with additional types.
@@ -193,8 +191,19 @@ Potential attributes include:
 - Validity period.
 - Verification status.
 - Last verification timestamp.
+- Relationship criticality.
 
-This information supports architecture data quality and provenance.
+Relationship criticality shall support the following levels:
+
+- Low.
+- Medium.
+- High.
+- Critical.
+
+Relationship criticality is optional.
+
+This information supports architecture data quality, provenance
+and dependency impact assessment.
 
 ### FR-009: Relationship Validation
 

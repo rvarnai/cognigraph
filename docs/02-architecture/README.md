@@ -28,6 +28,12 @@ their context, alternatives, consequences and current status.
 The complete ADR register and links to the individual decision documents
 are maintained in [Architecture Decision Records](decisions/README.md).
 
+The initial [Architecture Blueprint v1.0](architecture-blueprint.md) is
+available as a proposed architectural review document.
+
+The [Architecture Review Report](architecture-review-report.md) records
+the review findings and approval recommendation.
+
 ## ADR Guidelines
 
 - Use sequential numbering.

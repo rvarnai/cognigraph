@@ -343,24 +343,22 @@ its lifecycle status.
 5. The Enterprise Architect enters the component details,
    including its unique identifier, name, description
    and component type.
-6. The Enterprise Architect assigns a responsible owning team.
-7. The Enterprise Architect optionally provides technology
+6. The Enterprise Architect assigns a primary responsible team.
+7. The Enterprise Architect optionally assigns supporting teams.
+8. The Enterprise Architect optionally provides technology
    information and documentation references.
-8. The Enterprise Architect submits the information.
-9. The system validates the submitted information.
-10. The system creates the architecture component record.
-11. The system confirms successful creation.
+9. The Enterprise Architect submits the information.
+10. The system validates the submitted information.
+11. The system creates the architecture component record.
+12. The system confirms successful creation.
 
 #### Alternative Flows
 
-- A1: The Enterprise Architect selects an existing component
-  and updates its descriptive information.
-- A2: The Enterprise Architect changes the lifecycle status
-  of an existing component.
-- A3: The Enterprise Architect changes the responsible
-  owning team.
-- A4: The Enterprise Architect updates the technology
-  information or documentation references.
+- A1: The Enterprise Architect selects an existing component and updates its descriptive information.
+- A2: The Enterprise Architect changes the lifecycle status of an existing component.
+- A3: The Enterprise Architect changes the primary responsible team.
+- A4: The Enterprise Architect adds or removes supporting teams.
+- A5: The Enterprise Architect updates the technology information or documentation references.
 
 #### Exception Flows
 
@@ -380,7 +378,8 @@ its lifecycle status.
 
 - The component record is created or updated.
 - The component identifier remains unique and immutable.
-- Exactly one responsible owning team is assigned.
+- Exactly one primary responsible team is assigned.
+- Supporting team assignments are maintained where applicable.
 - The component type is recorded.
 - The lifecycle status is persisted.
 - Optional technology and documentation information
@@ -411,11 +410,11 @@ its lifecycle status.
 
 | Component Type | Description |
 |---|---|
+| Application | An application providing business or technical functionality. |
 | Service | A technical service providing specific functionality. |
 | Database | A data storage system. |
 | Interface | An integration endpoint or communication interface. |
-| Cloud Resource | A cloud-hosted technical resource. |
-| Infrastructure Component | A technical infrastructure element. |
+| Infrastructure Resource | A technical infrastructure resource supporting applications or services. |
 
 #### Related Requirements
 
@@ -564,6 +563,7 @@ when meaningful for the relationship.
 | Uses | One architecture element uses another element. |
 | Calls | One service or application invokes another service or interface. |
 | Accesses | One architecture element accesses a database or data resource. |
+| Exposes | An application exposes an interface through which other applications or services can interact with it. |
 | Runs On | A technical component is deployed on an infrastructure component. |
 | Implements | An application or service implements a business capability. |
 | Supports | An architecture element supports a business capability. |
@@ -1040,6 +1040,9 @@ The Enterprise Architect wants to assess the potential impact of an application 
 - The system must not present potential impacts as confirmed business consequences.
 - The analysis must reflect the architecture information currently maintained in Cognigraph.
 - Incomplete architecture information must be communicated to the user where identifiable.
+- For impact analysis, relationship traversal must identify architecture elements that depend directly or indirectly
+  on the selected impact subject.
+- Traversal must respect the direction and semantics of the relationship types involved.
 
 #### Impact Analysis Types
 
@@ -1570,6 +1573,12 @@ The Enterprise Architect wants to create or maintain a business capability, asso
 
 - Every business capability has a unique identifier and name.
 - Every business capability has a descriptive definition.
+- Business capabilities are independent domain entities, not Architecture Components or Applications.
+- Business capabilities support an optional parent-child hierarchy with a maximum depth of three levels.
+- Top-level business capabilities have no parent.
+- A business capability can have multiple child capabilities.
+- The system prevents circular parent-child relationships.
+- The system prevents hierarchy changes that would exceed the maximum permitted depth.
 - A business capability can be supported by multiple applications.
 - An application can support multiple business capabilities.
 - Capability-to-application relationships use the controlled relationship catalogue established in UC-003.
@@ -1583,6 +1592,7 @@ The Enterprise Architect wants to create or maintain a business capability, asso
 - Business capabilities do not require individual ownership assignments in the initial scope.
 - Capability management must not duplicate application information.
 - Technical components are not directly associated with business capabilities in the initial scope. Their relevance can be derived through application dependencies.
+- Every application has exactly one primary owning team. Supporting team assignments are optional and are managed through the Ownership domain concept.
 
 #### Business Capability Information
 
@@ -1610,9 +1620,11 @@ The overview should display:
 
 - Business capability name and description.
 - Current lifecycle status.
+- Parent capability, where applicable.
+- Child capabilities, where applicable.
 - Associated applications.
 - Available application descriptions.
-- Relevant ownership information where available.
+- Relevant application ownership information, including the primary owning team and supporting teams where available.
 
 #### Application Overview
 
@@ -1635,9 +1647,11 @@ Retired capabilities cannot receive new application assignments.
 
 #### Limitations
 
-The initial implementation supports a flat business capability catalogue without parent-child hierarchies.
+The initial implementation supports a bounded business capability hierarchy with a maximum depth of three levels.
 
-Each capability can be associated with multiple applications, and each application can support multiple capabilities.
+Each capability can have multiple child capabilities and can be associated with multiple applications. Each application can support multiple capabilities.
+
+Circular parent-child relationships and hierarchy changes exceeding the maximum permitted depth are prohibited.
 
 Direct associations between technical components and business capabilities are outside the initial scope.
 
@@ -1647,7 +1661,7 @@ Individual business capability ownership assignments are outside the initial sco
 
 #### Related Requirements
 
-- To be mapped to approved functional requirements.
+- [FR-045: Business Capability Management](functional-requirements.md#fr-045-business-capability-management)
 
 ## 8. AI-Assisted Architecture Intelligence
 

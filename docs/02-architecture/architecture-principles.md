@@ -278,4 +278,4 @@ mature.
 - Problem Statement: `../01-product/problem-statement.md`
 - Stakeholders: `../01-product/stakeholders.md`
 - Architecture Decision Records: [ADR Index](decisions/README.md)
-- Architecture Blueprint: Planned document (not yet created)
+- Architecture Blueprint: [Architecture Blueprint v0.1](architecture-blueprint.md) — Proposed
